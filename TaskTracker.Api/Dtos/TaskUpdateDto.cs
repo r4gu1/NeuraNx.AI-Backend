@@ -1,0 +1,22 @@
+using System.ComponentModel.DataAnnotations;
+using TaskTracker.Api.Models;
+
+namespace TaskTracker.Api.Dtos;
+
+public class TaskUpdateDto
+{
+    [Required, MaxLength(200)]
+    public string Title { get; set; } = string.Empty;
+
+    [MaxLength(2000)]
+    public string? Description { get; set; }
+
+    public TaskState Status { get; set; }
+
+    public Priority Priority { get; set; }
+
+    public DateTime? DueDate { get; set; }
+
+    [Required]
+    public int ProjectId { get; set; }
+}
