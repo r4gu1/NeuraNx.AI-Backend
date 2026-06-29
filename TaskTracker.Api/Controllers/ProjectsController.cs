@@ -17,7 +17,7 @@ public class ProjectsController : ControllerBase
         _db = db;
     }
 
-    // GET /api/projects
+    
     [HttpGet]
     public async Task<ActionResult<List<ProjectResponseDto>>> GetAll()
     {
@@ -29,7 +29,7 @@ public class ProjectsController : ControllerBase
         return Ok(projects.Select(ProjectResponseDto.FromEntity));
     }
 
-    // GET /api/projects/5
+    
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ProjectResponseDto>> GetById(int id)
     {
@@ -45,7 +45,7 @@ public class ProjectsController : ControllerBase
         return Ok(ProjectResponseDto.FromEntity(project));
     }
 
-    // POST /api/projects
+    
     [HttpPost]
     public async Task<ActionResult<ProjectResponseDto>> Create(ProjectCreateDto dto)
     {
@@ -62,7 +62,7 @@ public class ProjectsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = project.Id }, response);
     }
 
-    // DELETE /api/projects/5 — cascades to its tasks (see AppDbContext.OnDelete)
+    
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

@@ -2,10 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace TaskTracker.Api.Models;
 
-/// <summary>
-/// Named "TaskItem" rather than "Task" because "Task" collides with
-/// System.Threading.Tasks.Task, which every async controller action uses.
-/// </summary>
+
 public class TaskItem
 {
     public int Id { get; set; }

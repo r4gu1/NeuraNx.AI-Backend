@@ -50,8 +50,7 @@ app.UseCors("Frontend");
 app.UseAuthorization();
 app.MapControllers();
 
-// Dev convenience: apply any pending EF Core migrations on startup so
-// `dotnet run` always boots against an up-to-date schema.
+
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -60,6 +59,4 @@ using (var scope = app.Services.CreateScope())
 
 app.Run();
 
-// Exposes the implicit top-level-statements Program class so
-// WebApplicationFactory<Program> can spin the app up in tests.
 public partial class Program { }

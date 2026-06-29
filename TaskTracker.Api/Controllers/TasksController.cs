@@ -16,7 +16,6 @@ public class TasksController : ControllerBase
         _db = db;
     }
 
-    // GET /api/tasks?status=Todo&priority=High&projectId=1&sortBy=dueDate&sortDir=asc&page=1&pageSize=10
     [HttpGet]
     public async Task<ActionResult<PagedResult<TaskResponseDto>>> GetAll([FromQuery] TaskQueryParams query)
     {
@@ -38,8 +37,6 @@ public class TasksController : ControllerBase
             tasksQuery = tasksQuery.Where(t => t.ProjectId == query.ProjectId.Value);
         }
 
-        // Sorting — whitelist of sortable columns rather than a raw "ORDER BY {input}"
-        // string, which would otherwise be a SQL-injection-shaped foot-gun.
         bool descending = string.Equals(query.SortDir, "desc", StringComparison.OrdinalIgnoreCase);
 
         tasksQuery = query.SortBy.ToLowerInvariant() switch
@@ -55,8 +52,6 @@ public class TasksController : ControllerBase
                 : tasksQuery.OrderBy(t => t.DueDate),
         };
 
-        // Pagination — Skip/Take translate to SQL OFFSET/FETCH, so the DB only
-        // ever returns one page of rows, not the whole table.
         var totalCount = await tasksQuery.CountAsync();
 
         var items = await tasksQuery
@@ -75,7 +70,7 @@ public class TasksController : ControllerBase
         return Ok(result);
     }
 
-    // GET /api/tasks/5
+    
     [HttpGet("{id:int}")]
     public async Task<ActionResult<TaskResponseDto>> GetById(int id)
     {
@@ -89,15 +84,11 @@ public class TasksController : ControllerBase
         return Ok(TaskResponseDto.FromEntity(task));
     }
 
-    // POST /api/tasks
+   
     [HttpPost]
     public async Task<ActionResult<TaskResponseDto>> Create(TaskCreateDto dto)
     {
-        // [Required]/[MaxLength] failures are caught automatically by [ApiController]
-        // and turned into a 400 (see Program.cs InvalidModelStateResponseFactory).
-        // This check is different: the request is *syntactically* valid (a real int
-        // ProjectId was supplied) but *semantically* invalid (that project doesn't
-        // exist) — that distinction is exactly what 422 is for, vs 400.
+        
         var projectExists = await _db.Projects.AnyAsync(p => p.Id == dto.ProjectId);
         if (!projectExists)
         {
@@ -129,7 +120,7 @@ public class TasksController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = task.Id }, response);
     }
 
-    // PUT /api/tasks/5  — full replace
+    
     [HttpPut("{id:int}")]
     public async Task<ActionResult<TaskResponseDto>> Update(int id, TaskUpdateDto dto)
     {
@@ -163,9 +154,7 @@ public class TasksController : ControllerBase
         return Ok(TaskResponseDto.FromEntity(task));
     }
 
-    // PATCH /api/tasks/5/status   { "status": "Done" }
-    // Separate from PUT on purpose — the UI's "mark complete" action shouldn't
-    // need to resend the whole task body just to flip one field.
+    
     [HttpPatch("{id:int}/status")]
     public async Task<ActionResult<TaskResponseDto>> UpdateStatus(int id, TaskStatusUpdateDto dto)
     {
@@ -182,7 +171,7 @@ public class TasksController : ControllerBase
         return Ok(TaskResponseDto.FromEntity(task));
     }
 
-    // DELETE /api/tasks/5
+    
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
